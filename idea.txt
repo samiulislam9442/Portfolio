@@ -1,0 +1,7 @@
+
+button: #F2CD8C;
+bg: #0C0C0C;
+bg2: #030303;
+text: #F8FAFC;
+
+
