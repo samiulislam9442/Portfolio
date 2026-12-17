@@ -22,7 +22,7 @@ export const auth = betterAuth({
 
     trustedOrigins: [
         "http://localhost:3000",
-        // Add your production URL here.
+        "https://portfolio-sigma-dun-f7kpokp1ad.vercel.app/"
     ],
 
     emailAndPassword: {
