@@ -3,7 +3,7 @@ import EducationManager from "@/components/dashboard/pages/education/education-m
 export default async function EducationPage() {
 
 
-    const res = await fetch('http://localhost:3000/api/education');
+    const res = await fetch('https://portfolio-sigma-dun-f7kpokp1ad.vercel.app/api/education');
 
     const resData = await res.json();
 

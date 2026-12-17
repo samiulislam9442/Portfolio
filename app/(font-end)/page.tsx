@@ -11,7 +11,7 @@ import SkillsSection from "@/components/font-end/pages/skills-section";
 export default async function Home() {
 
 
-  const res = await fetch('http://localhost:3000/api/personal');
+  const res = await fetch('https://portfolio-sigma-dun-f7kpokp1ad.vercel.app/api/personal');
 
   const resData = await res.json();
 
