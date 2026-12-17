@@ -22,7 +22,8 @@ export const auth = betterAuth({
 
     trustedOrigins: [
         "http://localhost:3000",
-        "https://portfolio-sigma-dun-f7kpokp1ad.vercel.app/"
+        "https://portfolio-sigma-dun-f7kpokp1ad.vercel.app/",
+        "https://portfolio-samiul-islam.vercel.app",
     ],
 
     emailAndPassword: {
