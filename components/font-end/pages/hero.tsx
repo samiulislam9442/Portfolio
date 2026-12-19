@@ -63,14 +63,14 @@ export default function HeroSection({ personalInfo, socialLinks }: { personalInf
                             Currently Learning {personalInfo.currentlyLearning}
                         </motion.div>
 
-                        <motion.p
+                        <motion.h1
                             variants={item}
                             className="font-mono text-xs uppercase tracking-[0.25em] text-brand sm:text-sm"
                         >
                             {personalInfo.greeting}
-                        </motion.p>
+                        </motion.h1>
 
-                        <motion.h1
+                        <motion.h2
                             variants={item}
                             className="mt-4 max-w-2xl text-4xl font-bold leading-[1.1] tracking-tight text-balance text-foreground sm:text-5xl lg:text-6xl"
                         >
@@ -79,7 +79,7 @@ export default function HeroSection({ personalInfo, socialLinks }: { personalInf
                                 digital experiences
                             </span>{" "}
                             for the web.
-                        </motion.h1>
+                        </motion.h2>
 
                         <motion.p
                             variants={item}
