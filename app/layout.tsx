@@ -74,37 +74,6 @@ export const metadata: Metadata = {
 };
 
 
-const personSchema = {
-  "@context": "https://schema.org",
-  "@type": "Person",
-
-  name: "Samiul Islam",
-
-  url: "https://portfolio-sigma-dun-f7kpokp1ad.vercel.app/",
-
-  jobTitle: "Student and Aspiring Full-Stack Web Developer",
-
-  description:
-    "Samiul Islam is a student and aspiring full-stack web developer from Bangladesh, interested in React, Next.js, TypeScript, and modern web development.",
-
-  knowsAbout: [
-    "Web Development",
-    "HTML",
-    "CSS",
-    "JavaScript",
-    "React",
-    "Next.js",
-    "TypeScript",
-    "Node.js",
-    "express.js"
-  ],
-
-  sameAs: [
-    "https://github.com/samiulislam9442",
-  ],
-};
-
-
 
 
 export default function RootLayout({
@@ -121,17 +90,6 @@ export default function RootLayout({
         <ThemeProvider>
           {children}
           <ToastContainer />
-
-
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify(personSchema).replace(
-                /</g,
-                "\\u003c"
-              ),
-            }}
-          />
 
 
         </ThemeProvider>

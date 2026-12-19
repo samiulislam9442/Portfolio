@@ -11,46 +11,13 @@ import {
 } from "@/components/ui/carousel";
 import ProjectCard from "@/components/shared/project-card";
 import SectionHeading from "@/components/shared/section-heading";
-import { useEffect, useState } from "react";
 import { ProjectType } from "@/types/projects";
 
 
 const navButton =
     "static size-11 translate-y-0 rounded-full border-border bg-card text-foreground hover:bg-primary hover:text-background";
 
-export default function ProjectsSection() {
-
-    const [projects, setProjects] = useState<ProjectType[]>([]);
-
-    useEffect(() => {
-        const getData = async () => {
-            try {
-                const res = await fetch("/api/projects");
-                const resData = await res.json();
-
-                if (Array.isArray(resData.data)) {
-                    const formattedProjects = resData.data.map((project: ProjectType) => {
-                        const { features, technologies, ...rest } = project;
-
-                        // যদি string হয় তবেই JSON.parse করবে, নাহলে যা আছে তাই রাখবে
-                        const featuresMain = typeof features === "string" ? JSON.parse(features) : (features || []);
-                        const technologiesMain = typeof technologies === "string" ? JSON.parse(technologies) : (technologies || []);
-
-                        return {
-                            ...rest,
-                            features: featuresMain,
-                            technologies: technologiesMain,
-                        };
-                    });
-                    setProjects(formattedProjects); // আপনার স্টেটে সেট করুন
-                }
-            } catch (error) {
-                console.error("Error parsing projects:", error);
-            }
-        };
-
-        getData();
-    }, []);
+export default function ProjectsSection({ projects }: { projects: ProjectType[] }) {
 
 
 

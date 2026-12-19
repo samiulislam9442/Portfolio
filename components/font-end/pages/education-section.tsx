@@ -6,7 +6,7 @@ import SectionHeading from "@/components/shared/section-heading";
 import { EducationItem, type TopicStatus } from "@/data/education";
 import { cn } from "@/lib/utils";
 import DynamicIcon from "@/components/shared/dynamic-icon";
-import { useEffect, useState } from "react";
+
 
 const smoothEase = [0.22, 1, 0.36, 1] as const;
 
@@ -68,28 +68,11 @@ function TopicChip({
     );
 }
 
-export default function EducationSection() {
-
-
-    const [educationItems, setEducationItems] = useState<EducationItem[]>([]);
-
-
-    useEffect(() => {
-
-        const getData = async () => {
-
-            const res = await fetch('/api/education');
-
-            const resData = await res.json();
-            const data = resData.data;
-
-            setEducationItems(data)
-
-        }
-
-        getData();
-
-    }, [])
+export default function EducationSection({
+    educationItems,
+}: {
+    educationItems: EducationItem[];
+}) {
 
     return (
         <MotionConfig reducedMotion="user">

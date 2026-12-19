@@ -1,45 +1,25 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion, MotionConfig } from "motion/react";
 
 import SectionHeading from "@/components/shared/section-heading";
 import SkillCard from "@/components/shared/skill-card";
-import { Skill, } from "@/data/skills";
+import type { Skill } from "@/data/skills";
 import { cn } from "@/lib/utils";
 
-export default function SkillsSection() {
+type SkillCategory = { id: number; name: string; label: string };
+
+export default function SkillsSection({
+    categories,
+    skills,
+}: {
+    categories: SkillCategory[];
+    skills: Skill[];
+}) {
     const [activeCategory, setActiveCategory] = useState("all");
-
-    const [skillCategories, setSkillCategories] = useState<any[]>([]);
-    const [skills, setSkills] = useState<Skill[]>([]);
-
-    const [loading, setLoading] = useState(true);
-
-    // Fetch skills and categories
-    useEffect(() => {
-        const getSkills = async () => {
-            try {
-                const res = await fetch("/api/skill");
-                const responseData = await res.json();
-
-                if (!res.ok || !responseData.status) {
-                    throw new Error(responseData.message);
-                }
-
-                setSkillCategories(responseData.data.categories);
-                setSkills(responseData.data.skills);
-
-            } catch (error) {
-                console.error("Failed to fetch skills:", error);
-            } finally {
-                setLoading(false);
-            }
-        };
-
-        getSkills();
-    }, []);
+    const skillCategories = categories;
 
     // Show only categories that have skills
     const visibleCategories = skillCategories.filter(
